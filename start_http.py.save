@@ -1,0 +1,51 @@
+import asyncio
+import uvicorn
+from odoo_mcp import mcp
+
+async def main():
+    # 先拿到streamable http app实例
+    app = mcp.streamable_http_app
+    # 手动启动uvicorn，强制绑定0.0.0.0:8765
+    config = uvicorn.Config(app, host="0.0.0.0", port=8765, log_level="info")
+    server = uvicorn.Server(config)
+    await server.serve()
+
+if __name__ == "__main__":
+    asyncio.run(main())
+import asyncio
+import uvicorn
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
+from odoo_mcp import mcp
+
+async def main():
+    app = mcp.streamable_http_app
+    # 全局允许所有Host，关闭421拦截
+    app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")
+    config = uvicorn.Config(
+        app,
+        host="0.0.0.0",
+        port=8765,
+        log_level="info",
+   import asyncio
+import uvicorn
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
+from odoo_mcp import mcp
+
+async def main():
+    app = mcp.streamable_http_app
+    # 全局允许所有Host，关闭421拦截
+    app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")
+    config = uvicorn.Config(
+        app,
+        host="0.0.0.0",
+        port=8765,
+        log_level="info",
+        limit_concurrency=10,
+        # 完全放行所有主机头
+        server_header=False
+    )
+    server = uvicorn.Server(config)
+    await server.serve()
+
+if __name__ == "__main__":
+    asyncio.run(main())

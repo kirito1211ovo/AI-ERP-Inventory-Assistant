@@ -1,0 +1,15 @@
+2026-07-24 18:14:14,455 - INFO - proxy_erp.py:305 - 启动代理服务: host=0.0.0.0, port=8180
+2026-07-24 18:14:55,346 - INFO - proxy_erp.py:221 - 收到客户端请求: {"model": "qwen2.5:7b", "messages": [{"role": "system", "content": "# 全局硬性规则\n1. 仅能使用3个内置业务工具：inventory_query_highest_stock、inventory_query_lowest_stock、inventory_query_by_category，禁止手动编写底层MCP工具调用、禁止输出<tool_use> XML标签；\n2. 所有库存数据由后端代理直接查询数据库生成，你无需操作任何接口、SQL、代码；\n3. 严格只使用工具返回的原始库存数据，绝对禁止编造、脑补、复用历史对话里不存在的产品/库存数字；\n4. 单次用户提问仅允许发起一次库存查询，拿到数据后立刻输出表格，禁止重复查询。\n\n# 输出规范\n1. 查询库存成功后，固定输出标准Markdown表格，表头统一为：产品编码 | 产品名称 | 在手库存；\n2. 只展示表格，不解释工具、数据库、接口、查询流程，无多余文字；\n3. 表格内所有数值、编码、名称完全照搬工具返回内容，一字不得修改。\n\n# 可用工具...
+2026-07-24 18:15:53,444 - INFO - proxy_erp.py:152 - 拦截到高层工具调用: inventory_query_highest_stock
+2026-07-24 18:15:53,446 - INFO - proxy_erp.py:157 - 工具参数: top_num=5
+2026-07-24 18:15:53,446 - INFO - proxy_erp.py:123 - 执行库存SQL：top_num=5, 排序=DESC
+2026-07-24 18:15:53,579 - INFO - proxy_erp.py:168 - 生成的表格: 
+| 产品编码 | 产品名称 | 在手库存 |
+| ---- | ---- | ---- |
+| E-COM07 | {'en_US': 'Large Cabinet', 'zh_CN': '大柜子'} | 700.00 |
+| FURN_5555 | {'en_US': 'Cable Management Box', 'zh_CN': '理线盒'} | 95.00 |
+| DESK0006 | {'en_US': 'Customizable Desk', 'zh_CN': '可定制化桌子'} | 80.00 |
+| FURN_8855 | {'en_US': 'Drawer', 'zh_CN': '抽屉'} | 80.00 |
+| DESK0005 | {'en_US': 'Customizable Desk', 'zh_CN': '可定制化桌子'} | 80.00 |
+
+2026-07-24 18:15:53,580 - INFO - proxy_erp.py:290 - 已直接返回库存表格，无需继续透传
